@@ -9,7 +9,7 @@ function todayKey(resetHour){
   return `${shifted.getFullYear()}-${pad2(shifted.getMonth()+1)}-${pad2(shifted.getDate())}`;
 }
 function defaultSettings(){
-  return { numTickets: 10, minutesPerTicket: 5, resetHour: 0, confirmOnUse: "on" };
+  return { numTickets: 10, minutesPerTicket: 5, resetHour: 0, confirmOnUse: "on", guardianPassword: "" };
 }
 function loadAll(){
   try{
@@ -73,6 +73,7 @@ const els = {
   minutesPerTicket: document.getElementById("minutesPerTicket"),
   resetHour: document.getElementById("resetHour"),
   confirmOnUse: document.getElementById("confirmOnUse"),
+  guardianPassword: document.getElementById("guardianPassword"),
   timerValue: document.getElementById("timerValue"),
   stopTimer: document.getElementById("stopTimer"),
   historyTable: document.getElementById("historyTable"),
@@ -228,6 +229,7 @@ function useWithoutTimer(i){
 
 function resetToday(){
   if(!confirmIfNeeded("今日の使用状況をリセットします。よろしいですか？")) return;
+  if(!verifyGuardianPasswordIfNeeded()) return;
   all.days[dayKey] = { used: Array.from({length: all.settings.numTickets}, () => false), timerEnd: null, updatedAt: Date.now() };
   saveAll(all);
   tickTimer();
@@ -257,6 +259,7 @@ function loadSettingsToUI(){
   els.minutesPerTicket.value = all.settings.minutesPerTicket;
   els.resetHour.value = all.settings.resetHour;
   els.confirmOnUse.value = all.settings.confirmOnUse;
+  els.guardianPassword.value = all.settings.guardianPassword;
 }
 
 function saveSettingsFromUI(){
@@ -264,8 +267,9 @@ function saveSettingsFromUI(){
   const minutesPerTicket = Math.max(1, Math.min(60, parseInt(els.minutesPerTicket.value, 10) || 5));
   const resetHour = Math.max(0, Math.min(23, parseInt(els.resetHour.value, 10) || 0));
   const confirmOnUse = (els.confirmOnUse.value === "off") ? "off" : "on";
+  const guardianPassword = (els.guardianPassword.value || "").trim();
 
-  all.settings = { numTickets, minutesPerTicket, resetHour, confirmOnUse };
+  all.settings = { numTickets, minutesPerTicket, resetHour, confirmOnUse, guardianPassword };
 
   // Re-compute dayKey under new resetHour
   dayKey = todayKey(all.settings.resetHour);
@@ -302,6 +306,18 @@ function renderHistory(){
     `;
   }
   els.historyTable.innerHTML = header + rows;
+}
+
+function verifyGuardianPasswordIfNeeded(){
+  const password = (all.settings.guardianPassword || "").trim();
+  if(!password) return true;
+
+  const input = window.prompt("リセットするには保護者のパスワードを入力してください。");
+  if(input === null) return false; // cancelled
+  if(input === password) return true;
+
+  window.alert("パスワードが正しくありません。");
+  return false;
 }
 
 // Wiring
