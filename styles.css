@@ -1,0 +1,204 @@
+/* Minimal, kid-friendly look without using any copyrighted characters. */
+:root{
+  --bg:#f7f8fb;
+  --card:#ffffff;
+  --text:#1b1f2a;
+  --muted:#5b6378;
+  --border:#e6e8f0;
+  --shadow: 0 6px 18px rgba(17,24,39,.08);
+  --radius: 18px;
+}
+
+*{ box-sizing:border-box; }
+body{
+  margin:0;
+  font-family: system-ui, -apple-system, "Hiragino Sans", "Noto Sans JP", Segoe UI, Roboto, Arial, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+}
+.wrap{
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 20px 16px 40px;
+}
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:flex-start;
+  gap: 12px;
+  margin-bottom: 14px;
+}
+h1{ margin:0 0 4px; font-size: 26px; }
+h2{ margin: 18px 0 8px; font-size: 18px; }
+.sub{ margin:0; color: var(--muted); }
+
+.actions{ display:flex; gap: 10px; flex-wrap:wrap; }
+.btn{
+  border: 1px solid #d6daf0;
+  background: #2b5cff;
+  color: #fff;
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 700;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(43,92,255,.18);
+}
+.btn.secondary{
+  background: #fff;
+  color: var(--text);
+  box-shadow: none;
+}
+.btn:disabled{
+  opacity:.55;
+  cursor:not-allowed;
+}
+
+.timer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+.timerTitle{ font-size: 12px; color: var(--muted); }
+.timerValue{ font-size: 20px; font-weight: 800; letter-spacing: .5px; }
+
+.settings{
+  margin-top: 12px;
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  padding: 14px 16px;
+  box-shadow: var(--shadow);
+}
+.grid2{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+label{
+  display:flex;
+  flex-direction:column;
+  gap: 6px;
+  font-weight: 700;
+  font-size: 13px;
+}
+input, select{
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 10px 10px;
+  font-size: 14px;
+}
+.settingsActions{
+  display:flex;
+  gap: 10px;
+  margin-top: 12px;
+}
+.hint{
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.ticketGrid{
+  display:grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+}
+@media (max-width: 640px){
+  .ticketGrid{ grid-template-columns: 1fr; }
+  .grid2{ grid-template-columns: 1fr; }
+}
+
+.ticket{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  padding: 12px;
+  display:flex;
+  gap: 12px;
+  align-items:center;
+}
+.badge{
+  width: 68px;
+  height: 68px;
+  border-radius: 18px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-weight: 900;
+  font-size: 18px;
+  background: conic-gradient(from 90deg, #ff4d4d, #ffb84d, #ffee4d, #58ff9b, #4dd8ff, #7f7bff, #ff4df3, #ff4d4d);
+}
+.ticketMain{
+  flex:1;
+  min-width: 0;
+}
+.ticketTitle{
+  font-weight: 900;
+  font-size: 18px;
+  margin: 0;
+}
+.ticketMeta{
+  margin: 2px 0 0;
+  color: var(--muted);
+  font-size: 12px;
+}
+.ticketBtnRow{
+  display:flex;
+  gap: 8px;
+  align-items:center;
+}
+.ticketBtn{
+  border: 1px solid #d6daf0;
+  background: #ffffff;
+  color: var(--text);
+  border-radius: 12px;
+  padding: 10px 12px;
+  font-weight: 800;
+  cursor: pointer;
+}
+.ticketBtn.use{
+  background:#2b5cff;
+  color:#fff;
+}
+.ticket.used{
+  opacity: .55;
+}
+.ticket.used .ticketBtn.use{
+  background:#fff;
+  color: var(--text);
+}
+
+.historyTable{
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  overflow:hidden;
+}
+.histRow{
+  display:grid;
+  grid-template-columns: 1.2fr .8fr 1fr;
+  gap: 10px;
+  padding: 10px 14px;
+  border-top: 1px solid var(--border);
+  align-items:center;
+}
+.histRow.header{
+  border-top:none;
+  background: #f3f5ff;
+  font-weight: 900;
+}
+.histRow span{
+  font-size: 13px;
+}
+.foot{
+  margin-top: 22px;
+  color: var(--muted);
+}

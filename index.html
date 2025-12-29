@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>5分チケット</title>
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <main class="wrap">
+    <header class="top">
+      <div>
+        <h1>5分チケット</h1>
+        <p class="sub">今日の残り：<strong id="remaining">-</strong> 枚（合計 <span id="remainingMin">-</span> 分）</p>
+      </div>
+
+      <div class="actions">
+        <button id="resetToday" class="btn secondary" type="button">今日をリセット</button>
+        <button id="openSettings" class="btn" type="button" aria-expanded="false" aria-controls="settings">設定</button>
+      </div>
+    </header>
+
+    <section class="timer" aria-live="polite">
+      <div class="timerLeft">
+        <div class="timerTitle">タイマー</div>
+        <div class="timerValue" id="timerValue">停止中</div>
+      </div>
+      <div class="timerRight">
+        <button id="stopTimer" class="btn secondary" type="button" disabled>停止</button>
+      </div>
+    </section>
+
+    <section id="settings" class="settings" hidden>
+      <h2>設定</h2>
+      <div class="grid2">
+        <label>
+          1日のチケット枚数
+          <input id="numTickets" type="number" min="1" max="50" value="10" />
+        </label>
+        <label>
+          1枚あたりの分数
+          <input id="minutesPerTicket" type="number" min="1" max="60" value="5" />
+        </label>
+        <label>
+          自動リセット時刻（0–23時）
+          <input id="resetHour" type="number" min="0" max="23" value="0" />
+        </label>
+        <label>
+          確認ダイアログを出す
+          <select id="confirmOnUse">
+            <option value="on" selected>ON</option>
+            <option value="off">OFF</option>
+          </select>
+        </label>
+      </div>
+      <div class="settingsActions">
+        <button id="saveSettings" class="btn" type="button">保存</button>
+        <button id="closeSettings" class="btn secondary" type="button">閉じる</button>
+      </div>
+      <p class="hint">
+        注意：このアプリは端末内（LocalStorage）にだけ保存します。別端末への同期はしません。
+      </p>
+    </section>
+
+    <section class="tickets">
+      <h2>チケット</h2>
+      <p class="hint">チケットをクリックすると「使用」になります（クリックで戻すことも可能）。</p>
+      <div id="ticketGrid" class="ticketGrid" role="list"></div>
+    </section>
+
+    <section class="history">
+      <h2>履歴（直近7日）</h2>
+      <div id="historyTable" class="historyTable" role="table" aria-label="履歴"></div>
+    </section>
+
+    <footer class="foot">
+      <small>© Your family — Local only / No account</small>
+    </footer>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
